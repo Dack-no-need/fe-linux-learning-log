@@ -1,0 +1,68 @@
+1円ジャンクPC再生プロジェクト
+
+🔧 使用ソフトウェア / ツール一覧（使用順）
+
+① ISO取得
+Linux Mint 公式サイト
+SHA256チェック（整合性確認）
+
+② ブータブルメディア作成
+Rufus（Windows側で使用）
+書き込み方式：ISOモード
+パーティション：MBR
+ターゲット：BIOS（UEFI非依存）
+※USBブート不可だったため最終的にはDVD使用
+
+③ DVD書き込み
+Windows標準ディスク書き込み機能
+ISOイメージをDVDへ焼き込み
+外付け光学ドライブで起動
+
+④ OSインストール
+Linux Mint Installer
+自動パーティション構成（ext4）
+swapファイル自動生成
+/boot/efi 作成
+
+⑤ 初期診断
+inxi -F
+CPU / GPU / RAM / Storage 確認
+lsblk
+パーティション確認
+free -h
+メモリ / swap確認
+glxinfo
+OpenGL確認
+
+⑥ エラー解析
+SQUASHFS errorログ確認
+remove media 指示に従いDVD取り外し
+再起動で正常動作確認
+
+⑦ 現在の環境
+Linux Mint Cinnamon
+Mesa (crocus) ドライバ
+Bash
+PipeWire
+ext4 + swapfile構成
+🛠 作業工程（時系列）
+
+･ISO取得
+･RufusでUSB作成
+･USBブート不可判明
+･BIOS制約と判断
+･DVD焼き直し
+･外付け光学ドライブで起動成功
+･Linuxインストール
+･再起動時SQUASHFSエラー発生
+･メディア取り外し → 解決
+･ハードウェア診断
+･AC専用運用判断
+
+💡 技術的ポイント
+･世代依存ブート制約の見極め
+･起動経路の切り替え判断
+･ファイルシステム理解
+･swapfile挙動確認
+･OpenGL / GPUドライバ確認
+･ログからの原因特定
